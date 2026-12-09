@@ -24,6 +24,30 @@
           "value": "检验在共同的纯态分解上取运输代价的下确界，能否把纯态迹距离的三角不等式推广到密度矩阵空间。"
         }
       },
+      "review": {
+        "boundary_cases": "The n = 0 Lean clause is vacuous because the empty matrix has trace zero. The statement includes n = 1, coincident states, pure states, singular mixed states and finite-support plans. Zero weights contribute zero to both marginals and cost.",
+        "correspondence": {
+          "conclusion": "The positive target is the universal inequality W₁(ρ, σ) ≤ W₁(ρ, τ) + W₁(τ, σ) for those triples.",
+          "correspondence": "Choose an orthonormal basis to identify the Hilbert space with Fin n → ℂ. Unit-vector representatives give each pure ray, and projector and ground are phase invariant. Enumerating the plan support and padding by zeros, or deleting zero entries, preserves marginals and cost. Taking a marginal trace gives the stated mass. Specializing Eq. (16) to p = 1 removes the outer power.",
+          "definitions": "The target uses unit vectors with the Euclidean norm, their rank-one projectors, the square-root trace distance from Eq. (81), and the countable common-weight plans and weighted costs of Definitions 8 and 9.",
+          "hypotheses": "The three marginals are positive semidefinite trace-one matrices on a common finite complex space. Each plan has nonnegative real weights of total mass one and the prescribed matrix-valued marginal sums.",
+          "reviewer": "site-review-VTB5IjMaj9EAYeDbEJYRxcf70AW9D5rN1AZlpo5tsj4",
+          "scope": "The target covers all finite dimensions and all triples at this order and ground. The original question includes this instance, so its strict violation refutes the original universal assertion. The original authors posed that assertion and TrureTuring provides the formal counterexample.",
+          "source_statement": "The frozen manuscript specializes the triangle question from §III after Eq. (22), §VII and Appendix C of arXiv:2402.16477v2 to p = 1 and the pure-state trace metric from §V.B Eq. (81). Journal Appendix C corroborates the general question and discusses the Eq. (62) equality question as a separate route."
+        },
+        "dependencies": "The statement follows the definitions in v2 and uses Mathlib complex matrices, positive semidefiniteness, HasSum, real square root, tsum and sInf. The separately checked proof uses the fixed TrureTuring refutation at 150fa8326d7ceb83d193426db10090878718f520.",
+        "domains": "The common dimension is a natural number, vector entries and matrix entries are complex, plan weights and costs are real, and every finite or countable admissible plan is represented.",
+        "evidence": {
+          "audit_sha256": "8ea1a427845bd4063ee6482fb8eddfcc3741f0c7f631b9aafc515e0c519efe45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ebc8829ac2df230076ec2709a7d3060745bcb79a275731ea5d21b24565afe15d"
+        },
+        "nonvacuity": "For every pair of density matrices, their finite spectral decompositions give a plan by taking the product weights. Every ground cost lies in [0, 1] by the square-root formula and Cauchy–Schwarz, so domination by the summable weights makes all costs converge and places the nonempty cost set in [0, 1].",
+        "preparer": "site-publication-d642bbb41a02bf31526c68f3c209dabbe3fb2747",
+        "reviewer": "site-review-VTB5IjMaj9EAYeDbEJYRxcf70AW9D5rN1AZlpo5tsj4",
+        "source_sha256": "38da6f9c56e4b417f26ba98347886d6266cfdd9b200c1dc478a6eaeb14e8e0f1",
+        "target_digest": "575519115289c1d53b45410a7f71b4a099d5414a6c9995d0ae107f0a388afc9e"
+      },
       "source": {
         "authors": [
           "Emily Beatty",
@@ -35,7 +59,7 @@
         "revision": "d642bbb41a02bf31526c68f3c209dabbe3fb2747",
         "sha256": "38da6f9c56e4b417f26ba98347886d6266cfdd9b200c1dc478a6eaeb14e8e0f1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "575519115289c1d53b45410a7f71b4a099d5414a6c9995d0ae107f0a388afc9e"
     }
   }
