@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty space has no unit vectors. Multiplication of u by a unit-modulus phase preserves its projector.",
+      "clause": "unit-representatives-and-projectors",
+      "conclusion": "Each vector gives a positive rank-one trace-one projector and every pure state has such a representative.",
+      "definitions": "The subtype fixes the squared norm to one and vecMulVec gives matrix entry uᵢ times the conjugate of uⱼ.",
+      "dependencies": "Definition 8 after Eq. (12) fixes the unit-trace convention. Lean uses Complex.normSq, pointwise star and Matrix.vecMulVec.",
+      "hypotheses": "The same finite complex coordinate space underlies source and destination.",
+      "nonvacuity": "For each n ≥ 1, a coordinate basis vector has squared norm one.",
+      "quantifiers": "The definitions take any natural dimension and any unit vector in that dimension.",
+      "scope_and_credit": "The formulation takes the finite-dimensional instance of the pure states used by Beatty and Stilck França.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident rays give zero and orthogonal unit vectors give one.",
+      "clause": "trace-ground",
+      "conclusion": "The expression equals half the trace norm of the difference of the pure projectors and is invariant under phase changes.",
+      "definitions": "The sum is the Hermitian inner product and Complex.normSq takes its squared modulus. The real square root is exactly the normalized trace distance of the projectors.",
+      "dependencies": "Beatty and Stilck França, v2 §V.B Eq. (81), and Mathlib complex conjugation, squared modulus and Real.sqrt.",
+      "hypotheses": "Both unit conditions are needed for the pure-state identity. Cauchy–Schwarz gives squared modulus at most one.",
+      "nonvacuity": "There are orthogonal pure rays for n ≥ 2 and the ground is defined on the single ray for n = 1.",
+      "quantifiers": "The distance is on all pairs of unit-vector representatives in the common dimension.",
+      "scope_and_credit": "Eq. (81) is the authors' trace ground, specialized here to finite dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Discard zeros to recover positive weights. Enumerate and pad finite plans by zeros to obtain natural indexing. Repetitions can be merged by adding weights.",
+      "clause": "admissible-plans",
+      "conclusion": "The constraints are the two common-weight pure-state decompositions in Eq. (12).",
+      "definitions": "The continuous finite-dimensional matrix sums carry the same real weights through their complex embeddings.",
+      "dependencies": "Definition 8 and Eqs. (11)–(14) of v2. Lean uses Mathlib HasSum and scalar multiplication.",
+      "hypotheses": "Either trace-one marginal and unit trace of its projector summands give the mass condition by continuity of trace.",
+      "nonvacuity": "Products of the positive spectral weights of the two density matrices give a finite plan with those marginals.",
+      "quantifiers": "Plans range over all natural-index weight and unit-vector sequences with the listed marginal equations.",
+      "scope_and_credit": "The plan model is the one used by the original authors, with the same transport space as the frozen text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero padding leaves the cost invariant. For identical marginals the spectral plan with identical source and destination vectors gives cost zero.",
+      "clause": "order-one-cost-and-infimum",
+      "conclusion": "The real sInf is the transport infimum over the full countable plan space.",
+      "definitions": "At p = 1 the weighted first power and the outer first power give the ordinary sum and its infimum.",
+      "dependencies": "Definition 9 Eqs. (15) and (16) of v2 and Mathlib tsum and sInf.",
+      "hypotheses": "The costs converge by domination by the mass-one weights, since ground values are in [0, 1].",
+      "nonvacuity": "The spectral product plan makes the set nonempty and nonnegativity of the ground bounds it below.",
+      "quantifiers": "The cost set includes one value for each admissible plan between the given marginals.",
+      "scope_and_credit": "The cost is the authors' order-one coupling construction. The dual norm from Eq. (62) is a lower bound discussed in a different question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank deficiency is allowed. At n = 0, trace is zero, so the implication has no admissible input.",
+      "clause": "density-assumptions",
+      "conclusion": "The hypotheses give exactly the density matrices of the frozen manuscript.",
+      "definitions": "The predicate conjoins positive semidefiniteness and the exact trace equation.",
+      "dependencies": "The quantum-information notation in v2 §II.B and Definition 8 supply the density convention. Lean uses Matrix.PosSemidef and Matrix.trace.",
+      "hypotheses": "All three matrices have the same dimension and act on the same complex space.",
+      "nonvacuity": "Every positive-dimensional space admits pure projectors and the normalized identity.",
+      "quantifiers": "Each of the three universally quantified matrices must satisfy IsDensity.",
+      "scope_and_credit": "The domain is finite-dimensional complex density matrices in the original problem's setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural-number binder adds only a vacuous empty-dimensional case to the manuscript's positive dimensions.",
+      "clause": "triangle-assertion",
+      "conclusion": "The direct distance is at most the sum of the two distances via the middle state, in the positive direction posed as a question.",
+      "definitions": "All three terms use the same order-one construction and pure-state trace ground.",
+      "dependencies": "The original question is in §III after Eq. (22), §VII and Appendix C in v2, and journal Appendix C. The fixed result is CouplingWassersteinTriangleRefutation.result at 150fa8326d7ceb83d193426db10090878718f520.",
+      "hypotheses": "The only state hypotheses are the three density predicates.",
+      "nonvacuity": "The fixed counterexample has three explicit density matrices in dimension three, two short-leg upper bounds and a long-leg lower bound valid over all plans.",
+      "quantifiers": "Universal quantification covers each dimension and every ordered triple in that dimension.",
+      "scope_and_credit": "Beatty and Stilck França posed the general question. TrureTuring gives the three-dimensional order-one trace-ground refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ebc8829ac2df230076ec2709a7d3060745bcb79a275731ea5d21b24565afe15d",
+  "repository": "lean4human/L4H-20261209-044042-1E84-CouplingWassersteinTraceGroundOrderOneTriangle",
+  "reviewer_operation": "site-review-VTB5IjMaj9EAYeDbEJYRxcf70AW9D5rN1AZlpo5tsj4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen mathematical statement and assumptions specify the space of states, pure-state representatives and trace ground, every admissible plan and its two marginals and normalization, the order-one cost and infimum, and the universally quantified triangle inequality. The clauses account for all of these. The positive-dimension condition holds for every admitted density matrix since the empty trace is zero. Phase choices, enumeration, merging repeated entries and zero padding preserve both marginal sums and cost by absolute convergence. The dimensional, order and ground restrictions are stated explicitly in the manuscript and specialize the article's question. The Eq. (62) equality classification involves a pair of states and a norm comparison, with a separate frozen topic in the same batch.",
+  "source_digest": "38da6f9c56e4b417f26ba98347886d6266cfdd9b200c1dc478a6eaeb14e8e0f1",
+  "target_id": "proposition"
+}

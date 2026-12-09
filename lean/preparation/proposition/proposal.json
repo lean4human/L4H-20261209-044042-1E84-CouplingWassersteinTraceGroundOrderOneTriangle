@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge1$ and write $P_u=uu^*$ for the rank-one projector of a unit vector $u\\in\\mathbb C^n$.",
+      "id": "unit-representatives-and-projectors",
+      "lean_fragment": "def CouplingWassersteinTrace.UnitVector (n : ℕ) :=\n  {v : Fin n → ℂ // ∑ i, Complex.normSq (v i) = 1}\n\n/-- The density matrix of a pure state, invariant under global phase. -/\nnoncomputable def CouplingWassersteinTrace.projector {n : ℕ}\n    (u : CouplingWassersteinTrace.UnitVector n) : Matrix (Fin n) (Fin n) ℂ :=\n  Matrix.vecMulVec u.val (star u.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$d_{\\mathrm{tr}}(P_u,P_v)=\\tfrac12\\|P_u-P_v\\|_1=\\sqrt{1-|\\langle u,v\\rangle|^2}.$$",
+      "id": "trace-ground",
+      "lean_fragment": "noncomputable def CouplingWassersteinTrace.ground {n : ℕ}\n    (u v : CouplingWassersteinTrace.UnitVector n) : ℝ :=\n  Real.sqrt (1 - Complex.normSq (∑ i, star (u.val i) * v.val i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For density matrices $\\rho,\\sigma$, a plan comprises finitely or countably many triples $(q_j,u_j,v_j)$ with positive weights summing to one, unit vectors, and marginals\n\n$$\\sum_jq_jP_{u_j}=\\rho,\\qquad\\sum_jq_jP_{v_j}=\\sigma.$$",
+      "id": "admissible-plans",
+      "lean_fragment": "  weight : ℕ → ℝ\n  nonneg : ∀ j, 0 ≤ weight j\n  source : ℕ → CouplingWassersteinTrace.UnitVector n\n  target : ℕ → CouplingWassersteinTrace.UnitVector n\n  left : HasSum (fun j => (weight j : ℂ) • CouplingWassersteinTrace.projector (source j)) ρ\n  right : HasSum (fun j => (weight j : ℂ) • CouplingWassersteinTrace.projector (target j)) σ\n  mass : HasSum weight 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $W_1^{d_{\\mathrm{tr}}}(\\rho,\\sigma)=\\inf_Q\\sum_j q_j d_{\\mathrm{tr}}(P_{u_j},P_{v_j})$, with the infimum over all such plans.",
+      "id": "order-one-cost-and-infimum",
+      "lean_fragment": "  ∑' j, Q.weight j * CouplingWassersteinTrace.ground (Q.source j) (Q.target j)\n\nnoncomputable def CouplingWassersteinTrace.wasserstein {n : ℕ}\n    (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  sInf {c | ∃ Q : CouplingWassersteinTrace.Plan ρ σ, CouplingWassersteinTrace.cost Q = c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite with trace one",
+      "id": "density-assumptions",
+      "lean_fragment": "def CouplingWassersteinTrace.IsDensity {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n\n$$W_1^{d_{\\mathrm{tr}}}(\\rho,\\sigma)\\le\nW_1^{d_{\\mathrm{tr}}}(\\rho,\\tau)+W_1^{d_{\\mathrm{tr}}}(\\tau,\\sigma)$$\n\nhold for every finite dimension and every triple of density matrices?",
+      "id": "triangle-assertion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (ρ τ σ : Matrix (Fin n) (Fin n) ℂ),\n    CouplingWassersteinTrace.IsDensity ρ →\n    CouplingWassersteinTrace.IsDensity τ →\n    CouplingWassersteinTrace.IsDensity σ →\n    CouplingWassersteinTrace.wasserstein ρ σ ≤\n      CouplingWassersteinTrace.wasserstein ρ τ + CouplingWassersteinTrace.wasserstein τ σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d642bbb41a02bf31526c68f3c209dabbe3fb2747",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for the triangle inequality at order one, with normalized pure-state trace distance, in every positive finite complex dimension. A three-dimensional counterexample answers this instance and falsifies the original universal assertion.",
+      "credit": "Emily Beatty and Daniel Stilck França posed the general question in arXiv:2402.16477v2, §III after Eq. (22), and revisited it in Appendix C. The fixed TrureTuring development supplies the later formal counterexample for the order-one trace-ground instance.",
+      "motivation": "Pure-state trace distance satisfies the triangle inequality. Beatty and Stilck França ask whether minimizing a transport cost over common pure-state decompositions gives a distance with the same property on mixed states.",
+      "statement": "Let $n\\ge1$ and write $P_u=uu^*$ for the rank-one projector of a unit vector $u\\in\\mathbb C^n$. Equip the pure states with the trace distance\n\n$$d_{\\mathrm{tr}}(P_u,P_v)=\\tfrac12\\|P_u-P_v\\|_1=\\sqrt{1-|\\langle u,v\\rangle|^2}.$$\n\nFor density matrices $\\rho,\\sigma$, a plan comprises finitely or countably many triples $(q_j,u_j,v_j)$ with positive weights summing to one, unit vectors, and marginals\n\n$$\\sum_jq_jP_{u_j}=\\rho,\\qquad\\sum_jq_jP_{v_j}=\\sigma.$$\n\nDefine $W_1^{d_{\\mathrm{tr}}}(\\rho,\\sigma)=\\inf_Q\\sum_j q_j d_{\\mathrm{tr}}(P_{u_j},P_{v_j})$, with the infimum over all such plans. Does\n\n$$W_1^{d_{\\mathrm{tr}}}(\\rho,\\sigma)\\le\nW_1^{d_{\\mathrm{tr}}}(\\rho,\\tau)+W_1^{d_{\\mathrm{tr}}}(\\tau,\\sigma)$$\n\nhold for every finite dimension and every triple of density matrices?\n\nBeatty and Stilck França ask for the triangle inequality on separable Hilbert spaces for $W_p^d$ with general pure-state ground metric $d$ and orders $1\\le p\\le\\infty$. This target takes $p=1$ and the trace ground metric of Eq. (81). A counterexample to this instance also refutes the general assertion.",
+      "title": "Triangle inequality for the order-one coupling-based quantum Wasserstein distance with trace ground metric"
+    },
+    "zh": {
+      "contribution": "冻结命题取一阶和归一化纯态迹距离，询问任意有限正维复空间上的三角不等式。三维反例既回答此实例，也否定原论文的一般全称断言。",
+      "credit": "Emily Beatty 和 Daniel Stilck França 在 arXiv:2402.16477v2 第 III 节式 (22) 后提出一般问题，并在附录 C 重述。固定版本的 TrureTuring 形式化给出一阶迹距离实例的三维反例。",
+      "motivation": "纯态迹距离满足三角不等式。Beatty 和 Stilck França 问，对两态共用权重的纯态分解取运输代价的下确界，能否将这个性质推广到混态。",
+      "statement": "设 $n\\ge1$。对单位向量 $u\\in\\mathbb C^n$，记 $P_u=uu^*$ 为其秩一投影。纯态空间取迹距离\n\n$$d_{\\mathrm{tr}}(P_u,P_v)=\\tfrac12\\|P_u-P_v\\|_1=\\sqrt{1-|\\langle u,v\\rangle|^2}.$$\n\n从密度矩阵 $\\rho$ 到 $\\sigma$ 的运输计划由有限或可数个三元组 $(q_j,u_j,v_j)$ 构成，其中权重为正、总和为一，向量均为单位向量，并满足边缘条件\n\n$$\\sum_jq_jP_{u_j}=\\rho,\\qquad\\sum_jq_jP_{v_j}=\\sigma.$$\n\n对所有这类计划取下确界，定义 $W_1^{d_{\\mathrm{tr}}}(\\rho,\\sigma)=\\inf_Q\\sum_j q_j d_{\\mathrm{tr}}(P_{u_j},P_{v_j})$。对每个有限维数和任意三个密度矩阵，是否都有\n\n$$W_1^{d_{\\mathrm{tr}}}(\\rho,\\sigma)\\le\nW_1^{d_{\\mathrm{tr}}}(\\rho,\\tau)+W_1^{d_{\\mathrm{tr}}}(\\tau,\\sigma)\\,?$$\n\nBeatty 和 Stilck França 对可分希尔伯特空间上的 $W_p^d$ 提出三角不等式问题，其中 $d$ 为一般纯态底度量，$1\\le p\\le\\infty$。本题取 $p=1$ 和式 (81) 的纯态迹距离。这一实例的反例也否定原文的一般断言。",
+      "title": "纯态迹距离下，一阶耦合型量子 Wasserstein 距离的三角不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-044042-1E84-CouplingWassersteinTraceGroundOrderOneTriangle",
+  "review_scope": {
+    "boundary_cases": "The n = 0 Lean clause is vacuous because the empty matrix has trace zero. The statement includes n = 1, coincident states, pure states, singular mixed states and finite-support plans. Zero weights contribute zero to both marginals and cost.",
+    "correspondence": {
+      "conclusion": "The positive target is the universal inequality W₁(ρ, σ) ≤ W₁(ρ, τ) + W₁(τ, σ) for those triples.",
+      "correspondence": "Choose an orthonormal basis to identify the Hilbert space with Fin n → ℂ. Unit-vector representatives give each pure ray, and projector and ground are phase invariant. Enumerating the plan support and padding by zeros, or deleting zero entries, preserves marginals and cost. Taking a marginal trace gives the stated mass. Specializing Eq. (16) to p = 1 removes the outer power.",
+      "definitions": "The target uses unit vectors with the Euclidean norm, their rank-one projectors, the square-root trace distance from Eq. (81), and the countable common-weight plans and weighted costs of Definitions 8 and 9.",
+      "hypotheses": "The three marginals are positive semidefinite trace-one matrices on a common finite complex space. Each plan has nonnegative real weights of total mass one and the prescribed matrix-valued marginal sums.",
+      "reviewer": "site-review-VTB5IjMaj9EAYeDbEJYRxcf70AW9D5rN1AZlpo5tsj4",
+      "scope": "The target covers all finite dimensions and all triples at this order and ground. The original question includes this instance, so its strict violation refutes the original universal assertion. The original authors posed that assertion and TrureTuring provides the formal counterexample.",
+      "source_statement": "The frozen manuscript specializes the triangle question from §III after Eq. (22), §VII and Appendix C of arXiv:2402.16477v2 to p = 1 and the pure-state trace metric from §V.B Eq. (81). Journal Appendix C corroborates the general question and discusses the Eq. (62) equality question as a separate route."
+    },
+    "dependencies": "The statement follows the definitions in v2 and uses Mathlib complex matrices, positive semidefiniteness, HasSum, real square root, tsum and sInf. The separately checked proof uses the fixed TrureTuring refutation at 150fa8326d7ceb83d193426db10090878718f520.",
+    "domains": "The common dimension is a natural number, vector entries and matrix entries are complex, plan weights and costs are real, and every finite or countable admissible plan is represented.",
+    "nonvacuity": "For every pair of density matrices, their finite spectral decompositions give a plan by taking the product weights. Every ground cost lies in [0, 1] by the square-root formula and Cauchy–Schwarz, so domination by the summable weights makes all costs converge and places the nonempty cost set in [0, 1].",
+    "preparer": "site-publication-d642bbb41a02bf31526c68f3c209dabbe3fb2747",
+    "reviewer": "site-review-VTB5IjMaj9EAYeDbEJYRxcf70AW9D5rN1AZlpo5tsj4",
+    "source_sha256": "38da6f9c56e4b417f26ba98347886d6266cfdd9b200c1dc478a6eaeb14e8e0f1",
+    "target_digest": "575519115289c1d53b45410a7f71b4a099d5414a6c9995d0ae107f0a388afc9e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Emily Beatty",
+      "Daniel Stilck França"
+    ],
+    "locator": "§III, p. 7, paragraph after Eq. (22) on the open triangle inequality. Definitions 8–9 and Eqs. (11)–(16), p. 6. The trace ground is §V B, Eq. (81), p. 17. See also Appendix C, p. 38.",
+    "path": "README.md",
+    "prior_credit": "Emily Beatty and Daniel Stilck França posed the general triangle inequality question. TrureTuring constructs the three-dimensional counterexample for order one and the pure-state trace distance, with its formal refutation at the cited fixed declaration.",
+    "revision": "d642bbb41a02bf31526c68f3c209dabbe3fb2747",
+    "sha256": "38da6f9c56e4b417f26ba98347886d6266cfdd9b200c1dc478a6eaeb14e8e0f1"
+  },
+  "source_digest": "38da6f9c56e4b417f26ba98347886d6266cfdd9b200c1dc478a6eaeb14e8e0f1",
+  "sources": {
+    "README.md": {
+      "sha256": "38da6f9c56e4b417f26ba98347886d6266cfdd9b200c1dc478a6eaeb14e8e0f1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\n/-- Unit-vector representatives of pure states. -/\ndef CouplingWassersteinTrace.UnitVector (n : ℕ) :=\n  {v : Fin n → ℂ // ∑ i, Complex.normSq (v i) = 1}\n\n/-- The density matrix of a pure state, invariant under global phase. -/\nnoncomputable def CouplingWassersteinTrace.projector {n : ℕ}\n    (u : CouplingWassersteinTrace.UnitVector n) : Matrix (Fin n) (Fin n) ℂ :=\n  Matrix.vecMulVec u.val (star u.val)\n\n/-- Half the trace norm of the difference of the two pure-state projectors. -/\nnoncomputable def CouplingWassersteinTrace.ground {n : ℕ}\n    (u v : CouplingWassersteinTrace.UnitVector n) : ℝ :=\n  Real.sqrt (1 - Complex.normSq (∑ i, star (u.val i) * v.val i))\n\n/-- All finite or countably infinite plans, with zero weights allowed for padding. -/\nstructure CouplingWassersteinTrace.Plan {n : ℕ} (ρ σ : Matrix (Fin n) (Fin n) ℂ) where\n  weight : ℕ → ℝ\n  nonneg : ∀ j, 0 ≤ weight j\n  source : ℕ → CouplingWassersteinTrace.UnitVector n\n  target : ℕ → CouplingWassersteinTrace.UnitVector n\n  left : HasSum (fun j => (weight j : ℂ) • CouplingWassersteinTrace.projector (source j)) ρ\n  right : HasSum (fun j => (weight j : ℂ) • CouplingWassersteinTrace.projector (target j)) σ\n  mass : HasSum weight 1\n\nnoncomputable def CouplingWassersteinTrace.cost {n : ℕ}\n    {ρ σ : Matrix (Fin n) (Fin n) ℂ} (Q : CouplingWassersteinTrace.Plan ρ σ) : ℝ :=\n  ∑' j, Q.weight j * CouplingWassersteinTrace.ground (Q.source j) (Q.target j)\n\nnoncomputable def CouplingWassersteinTrace.wasserstein {n : ℕ}\n    (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  sInf {c | ∃ Q : CouplingWassersteinTrace.Plan ρ σ, CouplingWassersteinTrace.cost Q = c}\n\ndef CouplingWassersteinTrace.IsDensity {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- The triangle inequality in the order-one, pure-state trace-distance instance\nof Beatty and Stilck França's general question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (ρ τ σ : Matrix (Fin n) (Fin n) ℂ),\n    CouplingWassersteinTrace.IsDensity ρ →\n    CouplingWassersteinTrace.IsDensity τ →\n    CouplingWassersteinTrace.IsDensity σ →\n    CouplingWassersteinTrace.wasserstein ρ σ ≤\n      CouplingWassersteinTrace.wasserstein ρ τ + CouplingWassersteinTrace.wasserstein τ σ\n",
+    "state": "preparing",
+    "target_digest": "575519115289c1d53b45410a7f71b4a099d5414a6c9995d0ae107f0a388afc9e"
+  },
+  "target_id": "proposition"
+}
